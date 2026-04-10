@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FlowMind — AI Automation for E-commerce</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Mono:wght@300;400;500&family=Cabinet+Grotesk:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #080807;
+  --surface: #101010;
+  --surface2: #161614;
+  --border: rgba(255,255,255,0.07);
+  --gold: #c9a84c;
+  --gold-light: #e8c97a;
+  --gold-dim: rgba(201,168,76,0.12);
+  --cream: #f4efe6;
+  --muted: rgba(244,239,230,0.42);
+  --green: #2eb87a;
+  --green-dim: rgba(46,184,122,0.12);
+  --text: #f4efe6;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'Cabinet Grotesk',sans-serif;overflow-x:hidden;}
+body::after{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");opacity:.03;pointer-events:none;z-index:9999;}
+
+/* NAV */
+nav{display:flex;align-items:center;justify-content:space-between;padding:1.4rem 3.5rem;border-bottom:1px solid var(--border);position:sticky;top:0;background:rgba(8,8,7,0.88);backdrop-filter:blur(24px);z-index:200;}
+.logo{font-family:'Instrument Serif',serif;font-size:1.45rem;letter-spacing:-.02em;display:flex;align-items:center;gap:.5rem;}
+.logo-dot{width:7px;height:7px;border-radius:50%;background:var(--gold);animation:blink2 2.5s ease-in-out infinite;}
+@keyframes blink2{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.4;transform:scale(.75);}}
+.nav-links{display:flex;align-items:center;gap:2rem;}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:.9rem;font-weight:500;transition:color .2s;}
+.nav-links a:hover{color:var(--cream);}
+.nav-cta{background:var(--gold);color:#080807;border:none;padding:.6rem 1.3rem;border-radius:8px;font-family:'Cabinet Grotesk',sans-serif;font-weight:700;font-size:.85rem;cursor:pointer;transition:background .2s;text-decoration:none;}
+.nav-cta:hover{background:var(--gold-light);}
+
+/* HERO */
+.hero{min-height:92vh;display:flex;align-items:center;position:relative;overflow:hidden;padding:5rem 3.5rem;}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(201,168,76,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(201,168,76,.035) 1px,transparent 1px);background-size:55px 55px;animation:gridMove 25s linear infinite;}
+@keyframes gridMove{0%{transform:translate(0,0);}100%{transform:translate(55px,55px);}}
+.hero-glow{position:absolute;width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(46,184,122,.09) 0%,transparent 65%);top:-200px;right:-150px;animation:glowPulse 7s ease-in-out infinite;}
+.hero-glow2{position:absolute;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(201,168,76,.07) 0%,transparent 65%);bottom:-100px;left:5%;animation:glowPulse 9s ease-in-out infinite reverse;}
+@keyframes glowPulse{0%,100%{opacity:.7;transform:scale(1);}50%{opacity:1;transform:scale(1.08);}}
+.hero-content{max-width:780px;position:relative;z-index:2;}
+.eyebrow{font-family:'DM Mono',monospace;font-size:.7rem;color:var(--gold);letter-spacing:.14em;text-transform:uppercase;margin-bottom:1.8rem;display:flex;align-items:center;gap:.75rem;opacity:0;animation:fadeUp .7s ease forwards .1s;}
+.eyebrow::before{content:'';display:block;width:24px;height:1px;background:var(--gold);}
+h1{font-family:'Instrument Serif',serif;font-size:clamp(3.2rem,6vw,5.5rem);line-height:1.06;letter-spacing:-.04em;margin-bottom:1.6rem;opacity:0;animation:fadeUp .7s ease forwards .25s;}
+h1 em{font-style:italic;color:var(--gold-light);}
+.hero-sub{font-size:1.15rem;line-height:1.75;color:var(--muted);max-width:560px;margin-bottom:3rem;opacity:0;animation:fadeUp .7s ease forwards .4s;}
+.hero-actions{display:flex;align-items:center;gap:1.25rem;flex-wrap:wrap;opacity:0;animation:fadeUp .7s ease forwards .55s;}
+.btn-primary{background:var(--gold);color:#080807;border:none;padding:.95rem 2rem;border-radius:10px;font-family:'Cabinet Grotesk',sans-serif;font-weight:700;font-size:.95rem;cursor:pointer;transition:background .2s,transform .1s;text-decoration:none;display:inline-block;}
+.btn-primary:hover{background:var(--gold-light);}
+.btn-primary:active{transform:scale(.98);}
+.btn-ghost{background:transparent;color:var(--muted);border:1px solid var(--border);padding:.95rem 1.75rem;border-radius:10px;font-family:'Cabinet Grotesk',sans-serif;font-weight:500;font-size:.95rem;cursor:pointer;transition:all .2s;text-decoration:none;display:inline-block;}
+.btn-ghost:hover{border-color:rgba(201,168,76,.35);color:var(--cream);}
+.hero-trust{display:flex;align-items:center;gap:1.5rem;margin-top:2.5rem;opacity:0;animation:fadeUp .7s ease forwards .7s;}
+.trust-item{font-family:'DM Mono',monospace;font-size:.68rem;color:var(--muted);letter-spacing:.06em;display:flex;align-items:center;gap:.4rem;}
+.trust-dot{width:5px;height:5px;border-radius:50%;background:var(--green);}
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px);}to{opacity:1;transform:translateY(0);}}
+
+/* LOGOS */
+.logos-bar{border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:1.75rem 3.5rem;background:var(--surface);display:flex;align-items:center;gap:2rem;}
+.logos-label{font-family:'DM Mono',monospace;font-size:.65rem;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;}
+.logos-scroll{flex:1;overflow:hidden;}
+.logos-track{display:flex;gap:3rem;align-items:center;animation:scrollLogos 20s linear infinite;width:max-content;}
+@keyframes scrollLogos{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
+.logo-item{font-family:'DM Mono',monospace;font-size:.78rem;color:rgba(244,239,230,.22);letter-spacing:.08em;white-space:nowrap;text-transform:uppercase;}
+
+/* SECTIONS */
+.section{padding:7rem 3.5rem;}
+.section-label{font-family:'DM Mono',monospace;font-size:.68rem;color:var(--gold);letter-spacing:.14em;text-transform:uppercase;margin-bottom:1rem;display:flex;align-items:center;gap:.7rem;}
+.section-label::before{content:'';display:block;width:18px;height:1px;background:var(--gold);}
+.section-title{font-family:'Instrument Serif',serif;font-size:clamp(2rem,3.5vw,3rem);letter-spacing:-.03em;color:var(--cream);margin-bottom:.9rem;line-height:1.1;}
+.section-sub{color:var(--muted);font-size:1rem;line-height:1.75;max-width:520px;margin-bottom:3.5rem;}
+
+/* FEATURES */
+.features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5px;background:var(--border);border:1px solid var(--border);border-radius:14px;overflow:hidden;}
+.feat{background:var(--surface);padding:2.2rem 1.8rem;transition:background .3s;position:relative;overflow:hidden;}
+.feat::after{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:0;transition:opacity .4s;}
+.feat:hover{background:var(--surface2);}
+.feat:hover::after{opacity:1;}
+.feat-icon{font-size:1.5rem;margin-bottom:1.2rem;}
+.feat-title{font-size:.98rem;font-weight:700;color:var(--cream);margin-bottom:.5rem;letter-spacing:-.01em;}
+.feat-desc{font-size:.85rem;color:var(--muted);line-height:1.7;}
+
+/* HOW */
+.how-section{padding:7rem 3.5rem;background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;margin-top:3rem;}
+.step{padding:2rem 1.5rem;border:1px solid var(--border);border-radius:14px;background:var(--bg);transition:border-color .3s;}
+.step:hover{border-color:rgba(201,168,76,.3);}
+.step-num{font-family:'DM Mono',monospace;font-size:.65rem;color:var(--gold);letter-spacing:.1em;margin-bottom:1rem;}
+.step-title{font-size:.98rem;font-weight:700;color:var(--cream);margin-bottom:.5rem;}
+.step-desc{font-size:.83rem;color:var(--muted);line-height:1.7;}
+.stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5px;background:var(--border);border:1px solid var(--border);border-radius:14px;overflow:hidden;margin-top:4rem;}
+.stat{background:var(--bg);padding:2.5rem 2rem;text-align:center;}
+.stat-num{font-family:'Instrument Serif',serif;font-size:3.2rem;color:var(--cream);letter-spacing:-.05em;line-height:1;}
+.stat-num span{color:var(--gold);}
+.stat-label{font-family:'DM Mono',monospace;font-size:.68rem;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin-top:.5rem;}
+
+/* PRICING */
+.pricing-section{padding:7rem 3.5rem;position:relative;overflow:hidden;}
+.pricing-section::before{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:800px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(201,168,76,.05) 0%,transparent 70%);pointer-events:none;}
+.billing-toggle{display:flex;align-items:center;justify-content:center;gap:1rem;margin-bottom:3.5rem;}
+.toggle-label{font-size:.9rem;color:var(--muted);font-weight:500;}
+.toggle-label.active{color:var(--cream);}
+.toggle-wrap{position:relative;width:48px;height:26px;background:var(--surface2);border:1px solid var(--border);border-radius:100px;cursor:pointer;transition:background .3s;}
+.toggle-wrap.on{background:var(--gold);}
+.toggle-knob{position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .25s;}
+.toggle-wrap.on .toggle-knob{transform:translateX(22px);}
+.save-badge{background:var(--green-dim);color:var(--green);font-family:'DM Mono',monospace;font-size:.65rem;letter-spacing:.06em;padding:.25rem .65rem;border-radius:100px;border:1px solid rgba(46,184,122,.25);}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;}
+.plan{border:1px solid var(--border);border-radius:16px;padding:2.5rem 2rem;background:var(--surface);position:relative;transition:border-color .3s,transform .3s;}
+.plan:hover{transform:translateY(-4px);}
+.plan.featured{border-color:var(--gold);background:linear-gradient(160deg,rgba(201,168,76,.07) 0%,var(--surface) 60%);}
+.plan.featured::before{content:'Most Popular';position:absolute;top:-1px;left:50%;transform:translateX(-50%);background:var(--gold);color:#080807;font-family:'DM Mono',monospace;font-size:.65rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;padding:.3rem 1rem;border-radius:0 0 8px 8px;}
+.plan-name{font-family:'DM Mono',monospace;font-size:.72rem;color:var(--gold);letter-spacing:.12em;text-transform:uppercase;margin-bottom:1rem;}
+.plan-price{margin-bottom:.5rem;display:flex;align-items:baseline;gap:.3rem;}
+.plan-amount{font-family:'Instrument Serif',serif;font-size:3rem;color:var(--cream);letter-spacing:-.05em;line-height:1;}
+.plan-currency{font-size:1.2rem;color:var(--muted);align-self:flex-start;margin-top:.5rem;}
+.plan-period{font-family:'DM Mono',monospace;font-size:.7rem;color:var(--muted);letter-spacing:.06em;}
+.plan-desc{font-size:.85rem;color:var(--muted);line-height:1.65;margin-bottom:2rem;padding-bottom:2rem;border-bottom:1px solid var(--border);}
+.plan-features{list-style:none;display:flex;flex-direction:column;gap:.85rem;margin-bottom:2.5rem;}
+.plan-features li{font-size:.88rem;color:var(--muted);display:flex;align-items:flex-start;gap:.75rem;line-height:1.5;}
+.plan-features li::before{content:'✦';color:var(--gold);font-size:.6rem;margin-top:.2rem;flex-shrink:0;}
+.plan-features li.included{color:var(--cream);}
+.plan-features li.dimmed{opacity:.35;}
+.plan-btn{width:100%;padding:1rem;border-radius:10px;font-family:'Cabinet Grotesk',sans-serif;font-weight:700;font-size:.9rem;cursor:pointer;transition:all .2s;border:none;}
+.plan-btn.outline{background:transparent;border:1px solid var(--border);color:var(--cream);}
+.plan-btn.outline:hover{border-color:rgba(201,168,76,.4);background:var(--gold-dim);}
+.plan-btn.solid{background:var(--gold);color:#080807;}
+.plan-btn.solid:hover{background:var(--gold-light);}
+.plan-note{font-family:'DM Mono',monospace;font-size:.65rem;color:var(--muted);text-align:center;margin-top:1rem;letter-spacing:.04em;}
+.enterprise-row{margin-top:1.5rem;border:1px solid var(--border);border-radius:16px;padding:2rem 2.5rem;background:var(--surface);display:flex;align-items:center;justify-content:space-between;gap:2rem;}
+.enterprise-title{font-family:'Instrument Serif',serif;font-size:1.5rem;color:var(--cream);margin-bottom:.4rem;}
+.enterprise-desc{font-size:.88rem;color:var(--muted);line-height:1.6;}
+.enterprise-features{display:flex;gap:2rem;flex-wrap:wrap;}
+.ent-feat{font-size:.83rem;color:var(--muted);display:flex;align-items:center;gap:.5rem;}
+.ent-feat::before{content:'✦';color:var(--gold);font-size:.55rem;}
+.enterprise-btn{background:transparent;border:1px solid rgba(201,168,76,.35);color:var(--gold);padding:.85rem 1.75rem;border-radius:10px;font-family:'Cabinet Grotesk',sans-serif;font-weight:700;font-size:.88rem;cursor:pointer;white-space:nowrap;transition:all .2s;}
+.enterprise-btn:hover{background:var(--gold-dim);}
+
+/* FAQ */
+.faq-section{padding:7rem 3.5rem;background:var(--surface);border-top:1px solid var(--border);}
+.faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:3rem;}
+.faq-item{border:1px solid var(--border);border-radius:12px;padding:1.75rem;background:var(--bg);transition:border-color .3s;}
+.faq-item:hover{border-color:rgba(201,168,76,.25);}
+.faq-q{font-size:.95rem;font-weight:700;color:var(--cream);margin-bottom:.75rem;line-height:1.4;}
+.faq-a{font-size:.85rem;color:var(--muted);line-height:1.75;}
+
+/* CTA */
+.cta-section{padding:8rem 3.5rem;text-align:center;position:relative;overflow:hidden;}
+.cta-section::before{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:700px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(201,168,76,.07) 0%,transparent 70%);pointer-events:none;}
+.cta-section h2{font-family:'Instrument Serif',serif;font-size:clamp(2.5rem,4.5vw,4.2rem);letter-spacing:-.04em;margin-bottom:1.2rem;}
+.cta-section h2 em{font-style:italic;color:var(--gold-light);}
+.cta-section p{color:var(--muted);font-size:1.05rem;max-width:460px;margin:0 auto 2.5rem;line-height:1.7;}
+.cta-form{display:flex;max-width:440px;margin:0 auto;border:1px solid var(--border);border-radius:10px;overflow:hidden;background:rgba(255,255,255,.025);transition:border-color .3s;}
+.cta-form:focus-within{border-color:rgba(201,168,76,.4);box-shadow:0 0 0 3px rgba(201,168,76,.07);}
+.cta-form input{flex:1;background:transparent;border:none;padding:1rem 1.25rem;font-family:'Cabinet Grotesk',sans-serif;font-size:.95rem;color:var(--cream);outline:none;}
+.cta-form input::placeholder{color:rgba(244,239,230,.28);}
+.cta-form button{background:var(--gold);border:none;padding:1rem 1.6rem;font-family:'Cabinet Grotesk',sans-serif;font-weight:700;font-size:.88rem;color:#080807;cursor:pointer;transition:background .2s;white-space:nowrap;}
+.cta-form button:hover{background:var(--gold-light);}
+.success-msg{display:none;align-items:center;gap:.75rem;padding:.9rem 1.25rem;border:1px solid rgba(46,184,122,.3);border-radius:10px;background:var(--green-dim);color:#7ddfa8;font-size:.88rem;max-width:440px;margin:0 auto;}
+
+/* FOOTER */
+footer{border-top:1px solid var(--border);padding:3rem 3.5rem;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:2rem;}
+.footer-logo{font-family:'Instrument Serif',serif;font-size:1.3rem;color:var(--cream);}
+.footer-links{display:flex;gap:2rem;justify-content:center;}
+.footer-links a{font-family:'DM Mono',monospace;font-size:.68rem;color:var(--muted);text-decoration:none;letter-spacing:.06em;transition:color .2s;}
+.footer-links a:hover{color:var(--cream);}
+.footer-copy{font-family:'DM Mono',monospace;font-size:.65rem;color:rgba(244,239,230,.2);text-align:right;letter-spacing:.04em;}
+
+/* MODAL */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);backdrop-filter:blur(12px);z-index:500;align-items:center;justify-content:center;}
+.modal-box{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:3rem;max-width:460px;width:90%;position:relative;}
+.modal-close{position:absolute;top:1.25rem;right:1.25rem;background:none;border:none;color:var(--muted);font-size:1.2rem;cursor:pointer;}
+.modal-input{width:100%;background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:.85rem 1rem;font-family:'Cabinet Grotesk',sans-serif;font-size:.9rem;color:var(--cream);outline:none;transition:border-color .2s;margin-bottom:.85rem;}
+.modal-input:focus{border-color:rgba(201,168,76,.4);}
+.modal-submit{width:100%;background:var(--gold);border:none;padding:1rem;border-radius:10px;font-family:'Cabinet Grotesk',sans-serif;font-weight:700;font-size:.92rem;color:#080807;cursor:pointer;transition:background .2s;}
+.modal-submit:hover{background:var(--gold-light);}
+.modal-success{display:none;margin-top:1.5rem;padding:.9rem 1.25rem;border:1px solid rgba(46,184,122,.3);border-radius:10px;background:var(--green-dim);color:#7ddfa8;font-size:.88rem;text-align:center;}
+
+@media(max-width:900px){
+  nav,.section,.how-section,.faq-section,.cta-section,.pricing-section,.logos-bar,footer{padding-left:1.5rem;padding-right:1.5rem;}
+  .hero{padding:4rem 1.5rem;}
+  .features-grid,.steps,.plans,.stats-row,.faq-grid{grid-template-columns:1fr;}
+  .enterprise-row{flex-direction:column;align-items:flex-start;}
+  footer{grid-template-columns:1fr;text-align:center;}
+  .footer-copy{text-align:center;}
+  .nav-links{display:none;}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo"><span class="logo-dot"></span>FlowMind</div>
+  <div class="nav-links">
+    <a href="#features">Features</a>
+    <a href="#how">How it works</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#faq">FAQ</a>
+  </div>
+  <a href="#pricing" class="nav-cta">Get Started</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+  <div class="hero-content">
+    <div class="eyebrow">AI Automation for E-commerce</div>
+    <h1>Your store runs itself.<br><em>You run the business.</em></h1>
+    <p class="hero-sub">FlowMind builds custom AI systems that eliminate your manual ops — order management, customer support, inventory, reporting — all automated, 24/7.</p>
+    <div class="hero-actions">
+      <a href="#pricing" class="btn-primary">View Plans</a>
+      <a href="#how" class="btn-ghost">See how it works</a>
+    </div>
+    <div class="hero-trust">
+      <div class="trust-item"><span class="trust-dot"></span>No code required</div>
+      <div class="trust-item"><span class="trust-dot"></span>Live in 2 weeks</div>
+      <div class="trust-item"><span class="trust-dot"></span>Cancel anytime</div>
+    </div>
+  </div>
+</section>
+
+<div class="logos-bar">
+  <span class="logos-label">Integrates with</span>
+  <div class="logos-scroll">
+    <div class="logos-track">
+      <span class="logo-item">Shopify</span><span class="logo-item">WooCommerce</span><span class="logo-item">Klaviyo</span><span class="logo-item">Gorgias</span><span class="logo-item">Zendesk</span><span class="logo-item">Notion</span><span class="logo-item">Google Sheets</span><span class="logo-item">Slack</span><span class="logo-item">Stripe</span><span class="logo-item">Gmail</span><span class="logo-item">WhatsApp</span><span class="logo-item">Airtable</span>
+      <span class="logo-item">Shopify</span><span class="logo-item">WooCommerce</span><span class="logo-item">Klaviyo</span><span class="logo-item">Gorgias</span><span class="logo-item">Zendesk</span><span class="logo-item">Notion</span><span class="logo-item">Google Sheets</span><span class="logo-item">Slack</span><span class="logo-item">Stripe</span><span class="logo-item">Gmail</span><span class="logo-item">WhatsApp</span><span class="logo-item">Airtable</span>
+    </div>
+  </div>
+</div>
+
+<section class="section" id="features">
+  <div class="section-label">What we automate</div>
+  <h2 class="section-title">Everything slowing you down</h2>
+  <p class="section-sub">We map your ops, find the bottlenecks, and build AI systems that handle them permanently.</p>
+  <div class="features-grid">
+    <div class="feat"><div class="feat-icon">📦</div><div class="feat-title">Order Management</div><div class="feat-desc">Auto-process orders, trigger fulfillment, update tracking, and handle exceptions — zero manual input.</div></div>
+    <div class="feat"><div class="feat-icon">💬</div><div class="feat-title">AI Customer Support</div><div class="feat-desc">An AI agent that answers tickets, handles returns, and escalates only what it can't resolve.</div></div>
+    <div class="feat"><div class="feat-icon">📊</div><div class="feat-title">Reporting & Analytics</div><div class="feat-desc">Auto-generated daily reports delivered to your inbox or Slack — revenue, returns, inventory, all of it.</div></div>
+    <div class="feat"><div class="feat-icon">🔗</div><div class="feat-title">Tool Integrations</div><div class="feat-desc">Connect Shopify, Klaviyo, Gorgias, Notion, Sheets and more into a single automated system.</div></div>
+    <div class="feat"><div class="feat-icon">🏭</div><div class="feat-title">Supplier & Inventory</div><div class="feat-desc">Automated reorder triggers, supplier comms, and stock syncing across all your channels.</div></div>
+    <div class="feat"><div class="feat-icon">🔒</div><div class="feat-title">Monitored 24/7</div><div class="feat-desc">Every automation runs with full logs, alerts, and human override — nothing runs blind.</div></div>
+  </div>
+</section>
+
+<section class="how-section" id="how">
+  <div class="section-label">Process</div>
+  <h2 class="section-title">Live in 2 weeks, flat</h2>
+  <p class="section-sub">We move fast. Discovery to deployment in a structured 4-step process.</p>
+  <div class="steps">
+    <div class="step"><div class="step-num">01 —</div><div class="step-title">Discovery Call</div><div class="step-desc">We audit your current workflows, find automation opportunities, and calculate your ROI.</div></div>
+    <div class="step"><div class="step-num">02 —</div><div class="step-title">Custom Blueprint</div><div class="step-desc">We design an automation architecture specific to your stack, tools, and team size.</div></div>
+    <div class="step"><div class="step-num">03 —</div><div class="step-title">Build & Test</div><div class="step-desc">We build and stress-test everything in staging before touching your live environment.</div></div>
+    <div class="step"><div class="step-num">04 —</div><div class="step-title">Deploy & Support</div><div class="step-desc">We go live, monitor for 30 days, and iterate based on real performance data.</div></div>
+  </div>
+  <div class="stats-row">
+    <div class="stat"><div class="stat-num">80<span>%</span></div><div class="stat-label">Reduction in manual ops tasks</div></div>
+    <div class="stat"><div class="stat-num">14<span>d</span></div><div class="stat-label">Average time to first automation live</div></div>
+    <div class="stat"><div class="stat-num">10<span>x</span></div><div class="stat-label">Average ROI within 90 days</div></div>
+  </div>
+</section>
+
+<section class="pricing-section" id="pricing">
+  <div style="text-align:center;">
+    <div class="section-label" style="justify-content:center;">Pricing</div>
+    <h2 class="section-title">Simple, transparent plans</h2>
+    <p class="section-sub" style="margin:0 auto 2rem;">Monthly or annual billing. No setup fees. Cancel anytime.</p>
+  </div>
+
+  <div class="billing-toggle">
+    <span class="toggle-label active" id="monthlyLabel">Monthly</span>
+    <div class="toggle-wrap" id="billingToggle" onclick="toggleBilling()"><div class="toggle-knob"></div></div>
+    <span class="toggle-label" id="annualLabel">Annual</span>
+    <span class="save-badge">Save 20%</span>
+  </div>
+
+  <div class="plans">
+    <div class="plan">
+      <div class="plan-name">Starter</div>
+      <div class="plan-price">
+        <span class="plan-currency">$</span>
+        <span class="plan-amount" data-monthly="497" data-annual="397">497</span>
+        <span class="plan-period">/month</span>
+      </div>
+      <p class="plan-desc">For brands up to $500K/yr who want to eliminate their biggest manual bottleneck fast.</p>
+      <ul class="plan-features">
+        <li class="included">1 custom automation workflow</li>
+        <li class="included">Up to 3 tool integrations</li>
+        <li class="included">Email support (48h response)</li>
+        <li class="included">Monthly performance report</li>
+        <li class="included">30-day monitoring included</li>
+        <li class="dimmed">AI support agent</li>
+        <li class="dimmed">Dedicated Slack channel</li>
+        <li class="dimmed">Priority build queue</li>
+      </ul>
+      <button class="plan-btn outline" onclick="selectPlan('Starter')">Get Started</button>
+      <p class="plan-note">2-week onboarding · Cancel anytime</p>
+    </div>
+
+    <div class="plan featured">
+      <div class="plan-name">Growth</div>
+      <div class="plan-price">
+        <span class="plan-currency">$</span>
+        <span class="plan-amount" data-monthly="1297" data-annual="1037">1,297</span>
+        <span class="plan-period">/month</span>
+      </div>
+      <p class="plan-desc">For scaling brands doing $500K–$3M/yr who need full ops automation and an AI support layer.</p>
+      <ul class="plan-features">
+        <li class="included">3 custom automation workflows</li>
+        <li class="included">Up to 8 tool integrations</li>
+        <li class="included">AI customer support agent</li>
+        <li class="included">Dedicated Slack channel</li>
+        <li class="included">Weekly performance reports</li>
+        <li class="included">60-day monitoring + iteration</li>
+        <li class="included">Priority build queue</li>
+        <li class="dimmed">Unlimited workflows</li>
+      </ul>
+      <button class="plan-btn solid" onclick="selectPlan('Growth')">Get Started</button>
+      <p class="plan-note">2-week onboarding · Cancel anytime</p>
+    </div>
+
+    <div class="plan">
+      <div class="plan-name">Scale</div>
+      <div class="plan-price">
+        <span class="plan-currency">$</span>
+        <span class="plan-amount" data-monthly="2497" data-annual="1997">2,497</span>
+        <span class="plan-period">/month</span>
+      </div>
+      <p class="plan-desc">For 7-figure brands who want to fully automate ops and run leaner than ever before.</p>
+      <ul class="plan-features">
+        <li class="included">Unlimited automation workflows</li>
+        <li class="included">Unlimited integrations</li>
+        <li class="included">AI support + outbound agent</li>
+        <li class="included">Slack + weekly strategy calls</li>
+        <li class="included">Daily performance reports</li>
+        <li class="included">90-day monitoring + iteration</li>
+        <li class="included">Priority build queue</li>
+        <li class="included">Quarterly automation audit</li>
+      </ul>
+      <button class="plan-btn outline" onclick="selectPlan('Scale')">Get Started</button>
+      <p class="plan-note">2-week onboarding · Cancel anytime</p>
+    </div>
+  </div>
+
+  <div class="enterprise-row">
+    <div>
+      <div class="plan-name">Enterprise</div>
+      <div class="enterprise-title">Custom everything.</div>
+      <div class="enterprise-desc">Multi-brand, custom SLAs, white-label options, dedicated engineering, and on-premise deployments.</div>
+    </div>
+    <div class="enterprise-features">
+      <span class="ent-feat">Custom pricing</span>
+      <span class="ent-feat">Dedicated engineer</span>
+      <span class="ent-feat">SLA guarantees</span>
+      <span class="ent-feat">White-label available</span>
+    </div>
+    <button class="enterprise-btn" onclick="selectPlan('Enterprise')">Book a Call →</button>
+  </div>
+</section>
+
+<section class="faq-section" id="faq">
+  <div class="section-label">FAQ</div>
+  <h2 class="section-title">Common questions</h2>
+  <div class="faq-grid">
+    <div class="faq-item"><div class="faq-q">Do I need to be technical to use FlowMind?</div><div class="faq-a">Not at all. We handle everything — design, build, deploy, and maintain. You tell us what to automate; we do the rest.</div></div>
+    <div class="faq-item"><div class="faq-q">How long does it take to go live?</div><div class="faq-a">Most clients have their first automation live within 2 weeks of onboarding. Complex systems may take up to 4 weeks.</div></div>
+    <div class="faq-item"><div class="faq-q">What if I want to cancel?</div><div class="faq-a">Cancel anytime with 30 days notice. We hand off all documentation and system access so you're never locked in.</div></div>
+    <div class="faq-item"><div class="faq-q">Which tools do you integrate with?</div><div class="faq-a">Shopify, WooCommerce, Klaviyo, Gorgias, Zendesk, Notion, Google Sheets, Slack, Stripe, Gmail, WhatsApp, Airtable, and more.</div></div>
+    <div class="faq-item"><div class="faq-q">Is my data secure?</div><div class="faq-a">All automations use encrypted connections and we never store sensitive customer data. Full audit logs on Growth and Scale plans.</div></div>
+    <div class="faq-item"><div class="faq-q">Can I upgrade or downgrade my plan?</div><div class="faq-a">Yes, anytime. Upgrades take effect immediately. Downgrades apply at the next billing cycle.</div></div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <h2>Stop doing work<br>that <em>shouldn't need you.</em></h2>
+  <p>Join the waitlist and get priority access. We onboard a limited number of brands each month.</p>
+  <div class="cta-form" id="ctaForm">
+    <input type="email" placeholder="your@email.com" id="ctaEmail">
+    <button onclick="joinWaitlist()">Join Waitlist</button>
+  </div>
+  <div class="success-msg" id="ctaSuccess"><span>✦</span><span>You're on the list — we'll reach out within 48 hours.</span></div>
+</section>
+
+<footer>
+  <div class="footer-logo">FlowMind</div>
+  <div class="footer-links">
+    <a href="#features">Features</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#faq">FAQ</a>
+    <a href="mailto:hello@flowmind.ai">Contact</a>
+  </div>
+  <div class="footer-copy">© 2026 FlowMind. All rights reserved.</div>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="plan-name" id="modalPlanName">Growth</div>
+    <h3 style="font-family:'Instrument Serif',serif;font-size:1.8rem;letter-spacing:-.03em;margin-bottom:.5rem;" id="modalTitle">Get started with FlowMind</h3>
+    <p style="color:var(--muted);font-size:.88rem;line-height:1.65;margin-bottom:2rem;">Fill in your details and we'll schedule your discovery call within 24 hours.</p>
+    <input class="modal-input" id="mName" type="text" placeholder="Your name">
+    <input class="modal-input" id="mEmail" type="email" placeholder="Work email">
+    <input class="modal-input" id="mBrand" type="text" placeholder="Brand / store name">
+    <input class="modal-input" id="mRevenue" type="text" placeholder="Annual revenue (approx.)">
+    <button class="modal-submit" onclick="submitModal()">Book My Discovery Call →</button>
+    <p style="font-family:'DM Mono',monospace;font-size:.63rem;color:var(--muted);text-align:center;margin-top:1rem;letter-spacing:.04em;">No commitment. 20 minutes. We'll show you exactly what we'd build.</p>
+    <div class="modal-success" id="modalSuccess">✦ &nbsp;Booked! We'll email you a calendar link within 24h.</div>
+  </div>
+</div>
+
+<script>
+let annual = false;
+function toggleBilling() {
+  annual = !annual;
+  document.getElementById('billingToggle').classList.toggle('on', annual);
+  document.getElementById('monthlyLabel').classList.toggle('active', !annual);
+  document.getElementById('annualLabel').classList.toggle('active', annual);
+  document.querySelectorAll('.plan-amount').forEach(el => {
+    el.textContent = Number(annual ? el.dataset.annual : el.dataset.monthly).toLocaleString();
+  });
+}
+
+function selectPlan(plan) {
+  document.getElementById('modalPlanName').textContent = plan;
+  document.getElementById('modalTitle').textContent = plan === 'Enterprise' ? "Let's talk enterprise" : 'Get started with FlowMind';
+  document.getElementById('modal').style.display = 'flex';
+  document.getElementById('modalSuccess').style.display = 'none';
+}
+
+function closeModal() { document.getElementById('modal').style.display = 'none'; }
+document.getElementById('modal').addEventListener('click', e => { if(e.target===document.getElementById('modal')) closeModal(); });
+
+function submitModal() {
+  const name = document.getElementById('mName').value.trim();
+  const email = document.getElementById('mEmail').value.trim();
+  if (!name || !email || !email.includes('@')) return;
+  const leads = JSON.parse(localStorage.getItem('fm_leads') || '[]');
+  leads.push({ name, email, brand: document.getElementById('mBrand').value, revenue: document.getElementById('mRevenue').value, plan: document.getElementById('modalPlanName').textContent, date: new Date().toISOString() });
+  localStorage.setItem('fm_leads', JSON.stringify(leads));
+  document.getElementById('modalSuccess').style.display = 'block';
+}
+
+function joinWaitlist() {
+  const email = document.getElementById('ctaEmail').value.trim();
+  if (!email || !email.includes('@')) return;
+  const list = JSON.parse(localStorage.getItem('fm_waitlist') || '[]');
+  if (!list.includes(email)) { list.push(email); localStorage.setItem('fm_waitlist', JSON.stringify(list)); }
+  document.getElementById('ctaForm').style.display = 'none';
+  document.getElementById('ctaSuccess').style.display = 'flex';
+}
+</script>
+</body>
+</html>
